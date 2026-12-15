@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/dc2e464d28.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'system';
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Table View</title>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-bar">
+                <a href="test.html" class="view-button" data-tooltip="Dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </a>
+                <a href="table.html" class="view-button active" data-tooltip="Table View">
+                    <i class="fa-solid fa-table"></i>
+                </a>
+                <a href="settings.html" class="view-button" data-tooltip="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </a>
+                <a href="logout.php" class="view-button" data-tooltip="Logout">
+                    <i class="fa-solid fa-sign-out"></i>
+                </a>
+            </div>
+        </header>
+        <div class="table-controls">
+            <button id="toggleExpenseFormBtn" class="nav-button"><i class="fa-solid fa-plus"></i> Add Expense</button>
+            <button id="toggleExpenseFormBtn" class="nav-button"><i class="fa-solid fa-plus"></i> Add Income</button>
+        </div>
+        <div class="form-container">
+            <form id="expenseForm" class="expense-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" value="-" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">categories</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+                </div>
+
+
+                <button type="submit" class="nav-button">Add Expense</button>
+            </form>
+            <div id="formMessage" class="form-message"></div>
+        </div>
+
+        <div class="form-container">
+            <form id="expenseForm" class="expense-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" value="-" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">categories</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+                </div>
+
+
+                <button type="submit" class="nav-button">Add Income</button>
+            </form>
+            <div id="formMessage" class="form-message"></div>
+        </div>
+        <div class="form-container">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Catagory</th>
+                        <th>Amount</th>
+                        <th>Income or Expense</th>
+                        <th>modify expense</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Food</td>
+                        <td>Catagory</td>
+                        <td>Amount</td>
+                        <td>Income</td>
+                        <td>
+                            <button class="edit-button">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button class="delete-button">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="month-navigation">
+                <button id="prevMonth" class="nav-button"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="current-month" id="currentMonth"></div>
+                <button id="nextMonth" class="nav-button"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+
+    </div>
+</body>
+
+</html>

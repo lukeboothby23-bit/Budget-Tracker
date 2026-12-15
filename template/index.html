@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/dc2e464d28.js" crossorigin="anonymous"></script>
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'system';
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Dashboard</title>
+
+</head>
+
+<body onload="loadNavbar()">
+    <div class="container">
+        <header>
+            <div class="nav-bar">
+                <a href="index.html" class="view-button active" data-tooltip="Login">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+                <a href="adminLogin.html" class="view-button" data-tooltip="Admin Login">
+                    <i class="fa-solid fa-user-shield"></i>
+                </a>
+            </div>
+        </header>
+        <!--style="display: flex; align-items: center;"-->
+        <div class="chart-container">
+            <div class="chart-box">
+                <h1 align="center">Login</h1>
+            </div>
+            <div class="legend-box">
+                <form>
+                    <div class="category-input-container">
+                        <input type="text" placeholder="Username"></input>
+                    </div>
+                    <div class="category-input-container">
+                        <input type="password" placeholder="Password"></input>
+                    </div>
+                    <button type="submit" class="nav-button">Login</button>
+                    <button class="nav-button" style="text-decoration: none;"><a href="createAccount.html"  style="text-decoration: none;">Create Account</a></button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

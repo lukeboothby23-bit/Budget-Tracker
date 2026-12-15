@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/dc2e464d28.js" crossorigin="anonymous"></script>
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'system';
+            if (theme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <title>Dashboard</title>
+
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-bar">
+                <a href="test.html" class="view-button active" data-tooltip="Dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </a>
+                <a href="table.html" class="view-button" data-tooltip="Table View">
+                    <i class="fa-solid fa-table"></i>
+                </a>
+                <a href="settings.html" class="view-button" data-tooltip="Settings">
+                    <i class="fa-solid fa-gear"></i>
+                </a>
+                <a href="logout.php" class="view-button" data-tooltip="Logout">
+                    <i class="fa-solid fa-sign-out"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="month-navigation">
+            <button id="prevMonth" class="nav-button" data-tooltip="Last Month"><i
+                    class="fa-solid fa-arrow-left"></i></button>
+            <div class="current-month" id="currentMonth"></div>
+            <button id="nextMonth" class="nav-button"><i class="fa-solid fa-arrow-right"
+                    data-tooltip="Next Month"></i></button>
+        </div>
+
+        <div class="table-controls">
+            <button id="toggleExpenseFormBtn" class="nav-button"><i class="fa-solid fa-plus"></i> Add Expense</button>
+            <button id="toggleExpenseFormBtn" class="nav-button"><i class="fa-solid fa-plus"></i> Add Income</button>
+        </div>
+
+        <div id="addExpenseContainer" style="display: none;">
+            <div class="form-container">
+                <form id="expenseForm" class="expense-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" value="-" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">categories</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags-input">Tags</label>
+                        <div id="tags-input-container" class="tags-input-container">
+                            <div id="selected-tags" class="selected-tags"></div>
+                            <input type="text" id="tags-input" placeholder="(optional)">
+                        </div>
+                        <div id="tags-dropdown" class="tags-dropdown"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group form-group-checkbox">
+                        <label for="reportGain">Report Gain</label>
+                        <input type="checkbox" id="reportGain" class="styled-checkbox">
+                    </div>
+
+                    <button type="submit" class="nav-button">Add Expense</button>
+                </form>
+                <div id="formMessage" class="form-message"></div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-box">
+
+                <svg width="100%" height="100%" viewBox="0 0 42 42" class="donut">
+                    <circle class="donut-hole" cx="21" cy="21" r="15.91549430918954" fill="transparent"></circle>
+                    <circle class="donut-ring" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#d2d3d4"
+                        stroke-width="3"></circle>
+
+                    <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent"
+                        stroke="lightcoral" stroke-width="3" stroke-dasharray="19 81" stroke-dashoffset="25"></circle>
+                    <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent"
+                        stroke="lightskyblue" stroke-width="3" stroke-dasharray="25 75" stroke-dashoffset="6"></circle>
+                </svg>
+                
+
+            </div>
+            <div class="legend-box" id="customLegend">
+
+                <div class="color-box" style="background-color: lightcoral"></div>
+                <div class="legend-text">
+                    <span>Food (19%)</span>
+                    <span class="amount">£23</span>
+                </div>
+
+                <div class="color-box" style="background-color: lightskyblue"></div>
+                <div class="legend-text">
+                    <span>Bills (25%)</span>
+                    <span class="amount">£29</span>
+                </div>
+
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>Total:</span>
+                        <span class="amount">
+                            £52
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cashflow-section" class="cashflow-container">
+            <div class="cashflow-item income">
+                <div class="cashflow-label">Income</div>
+                <div class="cashflow-value" id="cashflow-income"></div>
+            </div>
+            <div class="cashflow-item expenses">
+                <div class="cashflow-label">Expenses</div>
+                <div class="cashflow-value" id="cashflow-expenses"></div>
+            </div>
+            <div class="cashflow-item balance">
+                <div class="cashflow-label">Balance</div>
+                <div class="cashflow-value" id="cashflow-balance"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

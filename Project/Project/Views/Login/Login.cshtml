@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="form-container" style="margin: 0% 30%;">
+    <form asp-action="Login" method="post">
+        <h2 align="center">Login</h2>
+        <div style="align-items: center;">
+            <div class="category-input-container">
+                <input type="text" name="username" placeholder="Username">
+            </div>
+            <div class="category-input-container">
+                <input type="password" name="password" placeholder="Password">
+            </div>
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <button class="nav-button" type="submit">Login</button>
+        </div>
+    </form> 
+</div>
+

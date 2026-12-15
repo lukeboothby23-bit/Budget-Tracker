@@ -1,0 +1,209 @@
+﻿@model ChartViewModel
+@{
+    ViewData["Title"] = "Table View";
+}
+
+<div class="table-controls"> <!-- toggle buttons -->
+    <button class="nav-button toggle-button" onclick="toggle('expenseForm')"><i class="fa-solid fa-plus"></i> Add Expense</button>
+    <button class="nav-button toggle-button" onclick="toggle('budgetForm')"><i class="fa-solid fa-plus"></i>NewBudget</button>
+    <button class="nav-button toggle-button" onclick="toggle('incomeForm')"><i class="fa-solid fa-plus"></i>Add Income</button>
+</div>
+
+<div class="form-container" id="expenseForm"> <!-- add expense form -->
+    <form class="general-form" asp-action="AddExpense">
+
+        <div class="form-item"> <!--Expense Name-->
+            <label for="ExpenseName">Name</label>
+            <input type="text" id="ExpenseName" name="ExpenseName" required>
+        </div>
+
+        <div class="form-item"> <!--category-->
+            <label for="category">Category</label>
+            <select id="category" name="CategoryID" required>
+                <option value="" hidden disabled selected>Categories</option>
+                @foreach (var item in Model.Categories)
+                {
+                    <option value="@item.CategoryID">@item.CategoryName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-item"> <!--amount-->
+            <label for="amount">Amount</label>
+            <input name="Amount" type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+        </div>
+
+        <!--Add Expense-->
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <button type="submit" class="nav-button">Add Expense</button>
+        
+    </form>
+</div>
+        
+<div class="form-container" id="incomeForm"> <!-- add income form -->
+    <form class="general-form" asp-action="AddIncome">
+
+        <div class="form-item"> <!--Income Name-->
+            <label for="IncomeName">Name</label>
+            <input type="text" id="IncomeName" name="IncomeName" required>
+        </div>
+
+        <div class="form-item"> <!--category-->
+            <label for="category">Category</label>
+            <select id="category" name="CategoryID" required>
+                <option value="" hidden disabled selected>Categories</option>
+                @foreach (var item in Model.Categories)
+                {
+                    <option value="@item.CategoryID">@item.CategoryName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-item"> <!--amount-->
+            <label for="amount">Amount</label>
+            <input name="Amount" type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+        </div>
+
+        <!--Add Expense-->
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <button type="submit" class="nav-button">Add Income</button>
+    </form>
+</div>
+
+<div class="form-container" id="budgetForm"> <!-- add expense form -->
+    <form class="general-form" asp-action="AddBudget">
+
+        <div class="form-item"> <!--Budget Name-->
+            <label for="BudgetName">Name</label>
+            <input type="text" id="BudgetName" name="BudgetName" required>
+        </div>
+
+        <div class="form-item"> <!--Max Budget-->
+            <label for="MaxBudget">Max Budget</label>
+            <input name="MaxBudget" type="number" id="MaxBudget" step="0.01" min="0.01" max="9000000000000000" required>
+        </div>
+
+        <!--Create Budget-->
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <button type="submit" class="nav-button">Create Budget</button>
+    </form>
+</div>
+
+
+<div class="budget-navigation"> <!--Select Budget-->
+    <button id="prevMonth" class="nav-button" data-tooltip="Last Month"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="current-budget">
+        <div class="general-select">
+            <form asp-action="SelectBudget" method="post">
+                <select id="budgetSelect" name="newBudget" onchange="this.form.submit()">
+                    @if (Model.CurrentBudget != null)
+                    {
+                        <option selected hidden>@Model.CurrentBudget.BudgetName</option>
+                    }
+                    else
+                    {
+                        <option selected hidden>Select Budget</option>
+                    }
+                                
+                    @foreach (var item in Model.Budgets)
+                    {
+                        <option value="@item.BudgetID">@item.BudgetName</option>
+                    }
+                </select>
+            </form>
+        </div>
+    </div>
+    <button id="nextMonth" class="nav-button"><i class="fa-solid fa-arrow-right" data-tooltip="Next Month"></i></button>
+</div>
+
+<div class="form-container"> <!-- table of expenses for current budget-->
+    <table class="expense-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Income or Expense</th>
+                <th>Delete Expense</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PaginatedExpenses)
+            {
+                <tr>
+                    <td>@item.ExpenseName</td>
+                    <td>
+                        <div style="display: flex; flex-wrap: wrap; ">
+                            <div class="color-box" style="background-color: @item.Category.CategoryColour; margin-top: 2.2%;"></div>
+                            @item.Category.CategoryName
+                        </div>
+                    </td>
+                        
+                    <td>£@item.Amount.ToString().Replace("-", "")</td>
+                    <td>@if(item.Amount <= 0){<div style="color: #ff6b6b;">Expense</div>}else{<div style="color: #2EAB7D;">Income</div>}</td>
+
+
+                    <td>
+                        <!--<button class="edit-button">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>-->
+                        <form asp-action="DeleteExpense" method="post">
+                            <input name="ExpenseID" type="hidden" value="@item.ExpenseID" />
+                            <button class="delete-button" type="submit">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            
+        </tbody>
+    </table>
+    <div class="budget-navigation">
+        @if (Model.PaginatedExpenses.HasPreviousPage)
+        {
+            <a href="@Url.Action("TableView", new { page = Model.PaginatedExpenses.PageIndex - 1 })" class="nav-button">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        }
+        else
+        {
+            <button class="nav-button" disabled>
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        }
+        
+        <div class="current-budget">
+            <p>@Model.PaginatedExpenses.PageIndex / @Model.PaginatedExpenses.TotalPages</p>
+        </div>
+        
+        @if (Model.PaginatedExpenses.HasNextPage)
+        {
+            <a href="@Url.Action("TableView", new { page = Model.PaginatedExpenses.PageIndex + 1 })" class="nav-button">
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        }
+        else
+        {
+            <button class="nav-button" disabled>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        }
+    </div>
+</div>
+
+<script> // hide and show forms 
+    document.getElementById("expenseForm").style.display = "none"
+    document.getElementById("incomeForm").style.display = "none"
+    document.getElementById("budgetForm").style.display = "none"
+
+    function toggle(ElementID) {
+        const element = document.getElementById(ElementID);
+
+        if (element.style.display == "none") {
+            element.style.display = "";
+        } else {
+            element.style.display = "none";
+        };
+    };
+</script>

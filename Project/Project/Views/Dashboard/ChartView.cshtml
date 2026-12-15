@@ -1,0 +1,231 @@
+﻿@using Microsoft.AspNetCore.Razor.Language
+@model ChartViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="table-controls"> <!-- toggle buttons -->
+    <button class="nav-button toggle-button" onclick="toggle('expenseForm')"><i class="fa-solid fa-plus"></i> Add Expense</button>
+    <button class="nav-button toggle-button" onclick="toggle('budgetForm')"><i class="fa-solid fa-plus"></i>NewBudget</button>
+    <button class="nav-button toggle-button" onclick="toggle('incomeForm')"><i class="fa-solid fa-plus"></i>Add Income</button>
+</div>
+
+<div class="form-container" id="expenseForm"> <!-- add expense form -->
+    <form class="general-form" asp-action="AddExpense">
+
+        <div class="form-item"> <!--Expense Name-->
+            <label for="ExpenseName">Name</label>
+            <input type="text" id="ExpenseName" name="ExpenseName" required>
+        </div>
+
+        <div class="form-item"> <!--category-->
+            <label for="category">Category</label>
+            <select id="category" name="CategoryID" required>
+                <option value="" hidden disabled selected>Categories</option>
+                @foreach (var item in Model.Categories)
+                {
+                    <option value="@item.CategoryID">@item.CategoryName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-item"> <!--amount-->
+            <label for="amount">Amount</label>
+            <input name="Amount" type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+        </div>
+
+        <!--Add Expense-->
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <button type="submit" class="nav-button">Add Expense</button>
+    </form>
+</div>
+        
+<div class="form-container" id="incomeForm"> <!-- add income form -->
+    <form class="general-form" asp-action="AddIncome">
+
+        <div class="form-item"> <!--Income Name-->
+            <label for="IncomeName">Name</label>
+            <input type="text" id="IncomeName" name="IncomeName" required>
+        </div>
+
+        <div class="form-item"> <!--category-->
+            <label for="category">Category</label>
+            <select id="category" name="CategoryID" required>
+                <option value="" hidden disabled selected>Categories</option>
+                @foreach (var item in Model.Categories)
+                {
+                    <option value="@item.CategoryID">@item.CategoryName</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-item"> <!--amount-->
+            <label for="amount">Amount</label>
+            <input name="Amount" type="number" id="amount" step="0.01" min="0.01" max="9000000000000000" required>
+        </div>
+
+        <!--Add Expense-->
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <button type="submit" class="nav-button">Add Income</button>
+    </form>
+</div>
+
+<div class="form-container" id="budgetForm"> <!-- add expense form -->
+    <form class="general-form" asp-action="AddBudget">
+
+        <div class="form-item"> <!--Budget Name-->
+            <label for="BudgetName">Name</label>
+            <input type="text" id="BudgetName" name="BudgetName" required>
+        </div>
+
+        <div class="form-item"> <!--Max Budget-->
+            <label for="MaxBudget">Max Budget</label>
+            <input name="MaxBudget" type="number" id="MaxBudget" step="0.01" min="0.01" max="9000000000000000" required>
+        </div>
+
+        <!--Create Budget-->
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <button type="submit" class="nav-button">Create Budget</button>
+    </form>
+</div>
+
+
+<div class="budget-navigation"> <!--Select Budget-->
+    <button id="prevMonth" class="nav-button" data-tooltip="Last Month"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="current-budget" >
+        <div class="general-select">
+            <form asp-action="SelectBudget" method="post">
+                <select id="budgetSelect" name="newBudget" onchange="this.form.submit()">
+                    @if (Model.CurrentBudget != null)
+                    {
+                        <option selected hidden>@Model.CurrentBudget.BudgetName</option>
+                    }
+                    else
+                    {
+                        <option selected hidden>Select Budget</option>
+                    }
+                                
+                    @foreach (var item in Model.Budgets)
+                    {
+                        <option value="@item.BudgetID">@item.BudgetName</option>
+                    }
+                </select>
+            </form>
+        </div>
+    </div>
+    <button id="nextMonth" class="nav-button"><i class="fa-solid fa-arrow-right" data-tooltip="Next Month"></i></button>
+</div>
+
+<div class="chart-container"> <!-- chart + info -->
+    @if (Model.CurrentBudget != null)
+    {
+                
+        <div class="chart-box"> <!-- donut chart -->
+            <!-- maths is not fun -->
+            <svg width="100%" height="100%" viewBox="0 0 42 42" class="donut"> <!-- the svg image -->
+                <!--part that puts the hole in the donut-->
+                <circle class="donut-hole" cx="21" cy="21" r="15.91549430918954" fill="transparent"></circle>
+                <!-- full circle for ring-->
+                <circle class="donut-ring" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#081528"
+                        stroke-width="3"></circle>
+
+
+                @foreach (var item in Model.Segments)
+                {
+                    <circle class="donut-segment" cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="@item.Category.CategoryColour"
+                            stroke-width="3" stroke-dasharray="@($"{item.width} {100 - item.width}")" stroke-dashoffset="@(-item.offset)"></circle>
+                }
+            </svg>
+        </div>
+        
+        <div class="legend-box"> <!-- general info -->
+            @foreach (var item in Model.CurrentExpenses)
+            {
+                <div style="display: flex; flex-wrap: wrap; ">
+                <div class="color-box" style="background-color: @item.Category.CategoryColour; margin-top: 1%;"></div>
+                <div class="legend-text">
+                    
+                    <div>@item.ExpenseName</div>
+                    @if (item.Amount.ToString()[0] == '-')
+                    {
+                        <span class="amount" style="color: #ff6b6b;">£@item.Amount.ToString().Replace("-", "")</span>
+                    }
+                    else
+                    {
+                        <span class="amount" style="color: #2EAB7D;">£@item.Amount</span>
+                    }
+                                
+                </div>
+                </div>
+            }
+
+            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>Total:</span>
+                    <span class="amount">
+                        @if (Model.TotalExpense+Model.TotalIncome <= -Model.CurrentBudget.MaxBudget)
+                    {
+                        
+                        <span class="amount" >£@((Model.TotalExpense+Model.TotalIncome).ToString().Replace("-", ""))</span>
+                    }
+                    else if((Model.TotalExpense+Model.TotalIncome).ToString()[0] != '-'){
+                        <span class="amount" style="color :#2EAB7D;">£@((Model.TotalExpense+Model.TotalIncome).ToString().Replace("-", ""))</span>
+                    }
+                    else
+                    {
+                        <span class="amount" style="color :#ff6b6b;">£@((Model.TotalExpense+Model.TotalIncome).ToString().Replace("-", ""))</span>
+                    }
+                    </span>
+                </div>
+            </div>
+        </div>
+                
+    }
+</div>
+
+        
+
+<div class="cashflow-container"> <!-- footer/ overall info -->
+    <div class="cashflow-item income">
+        <div class="cashflow-label">Total Income</div>
+        <div class="cashflow-value">£@Model.TotalIncome</div>
+    </div>
+    <div class="cashflow-item expenses">
+        <div class="cashflow-label">Total Expenses</div>
+        <div class="cashflow-value">£@Model.TotalExpense.ToString().Replace("-","")</div>
+    </div>
+    <div class="cashflow-item balance">
+        <div class="cashflow-label">Remaining Balance</div>
+        
+            @if ((Model.TotalIncome+Model.CurrentBudget.MaxBudget+Model.TotalExpense).ToString()[0] != '-')
+                    {
+                        <div class="cashflow-value" style="color :#2EAB7D;">
+                            £@((Model.TotalIncome+Model.CurrentBudget.MaxBudget+Model.TotalExpense).ToString().Replace("-", ""))
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="cashflow-value" style="color :#ff6b6b;">
+                            -£@((Model.TotalExpense+Model.TotalIncome+Model.CurrentBudget.MaxBudget).ToString().Replace("-", ""))
+                        </div>
+                    }
+        </div>
+    </div>
+</div>
+
+<script> // hide and show forms 
+    document.getElementById("expenseForm").style.display = "none"
+    document.getElementById("incomeForm").style.display = "none"
+    document.getElementById("budgetForm").style.display = "none"
+
+    function toggle(ElementID) {
+        const element = document.getElementById(ElementID);
+
+        if (element.style.display == "none") {
+            element.style.display = "";
+        } else {
+            element.style.display = "none";
+        };
+    };
+</script>

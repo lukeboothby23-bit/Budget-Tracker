@@ -1,0 +1,120 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using Project.Controllers;
+using System;
+using System.Linq;
+
+
+
+namespace Project.Models
+{
+
+    public class HexGenerator
+    {
+        public string Generate()
+        {
+            Random random = new Random(); // Make sure this is out of the loop!
+            string HexValue = String.Format("#{0:X6}", random.Next(0x1000000)); //checking if it works
+            return HexValue;
+        }
+        
+    } 
+    public static class SeedData
+    {
+        public static void Initialize(IServiceProvider serviceProvider)
+        {
+
+
+            using (var context = new ProjectDbContext(serviceProvider.GetRequiredService<
+                DbContextOptions<ProjectDbContext>>()))
+            {
+                HexGenerator ColourPicker = new HexGenerator();
+
+                if (context.Budgets.Any())
+                {
+                    return;
+                }
+                context.Budgets.AddRange(
+                    new Budget
+                    {
+                        UserID = 0,
+                        BudgetName = "",
+                        MaxBudget = 0
+                    },
+                    new Budget
+                    {
+                        UserID = 0,
+                        BudgetName = "",
+                        MaxBudget = 0
+                    }
+                );
+
+                if (context.Users.Any())
+                {
+                    return;
+                }
+                context.Users.AddRange(
+                    new User
+                    {
+                        Username = "",
+                        Password = "",
+                        Email = "",
+                        TelNo = ""
+
+                    },
+                    new User
+                    {
+                        Username = "",
+                        Password = "",
+                        Email = "",
+                        TelNo = ""
+
+                    }
+                );
+
+                if (context.Expenses.Any())
+                {
+                    return;
+                }
+                context.Expenses.AddRange(
+                    new Expense
+                    {
+                        BudgetID = 1,
+                        ExpenseAmmount = 0,
+                        ExpenseColour = ColourPicker.Generate(),
+                        ExpenseName = ""
+                    },
+                    new Expense
+                    {
+                        BudgetID = 2,
+                        ExpenseAmmount = 0,
+                        ExpenseColour = ColourPicker.Generate(),
+                        ExpenseName = ""
+                    }
+                );
+
+                if (context.Categories.Any())
+                {
+                    return;
+                }
+                context.Categories.AddRange(
+                    new Category
+                    {
+                        ExpenseID = 0,
+                        CategoryName = "",
+                        CategoryColour = ColourPicker.Generate()
+                    },
+                    new Category
+                    {
+                        ExpenseID = 0,
+                        CategoryName = "",
+                        CategoryColour = ColourPicker.Generate()
+                    }
+                );
+            }
+        }
+
+    }
+}
+

@@ -1,0 +1,82 @@
+﻿@using Project.user
+@inject _User _user
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Project.styles.css" asp-append-version="true" />
+
+    <script src="https://kit.fontawesome.com/dc2e464d28.js" crossorigin="anonymous"></script>
+    <!-- needs changing out for image files -->
+
+    <script>
+        (function () {
+        const theme = localStorage.getItem('theme') || 'system';
+        if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        } else if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        })();
+    </script>
+    <title>@ViewData["Title"] - Project</title>
+</head>
+
+<body>
+    <div class="container">
+        @if (_user.UserID != null)
+        {
+            <header>
+                <div class="nav-bar">
+                    <a class="view-button" data-tooltip="Chart View" asp-area="" asp-controller="Dashboard"
+                           asp-action="ChartView">
+                        <img src="~/images/chart-pie-solid-full.svg" alt="Chart View" />
+                    </a>
+                    <a class="view-button" data-tooltip="Table View" asp-area="" asp-controller="Dashboard"
+                           asp-action="TableView">
+                        <img src="~/images/table-solid-full.svg" alt="Table View"/>
+                    </a>
+                    <a class="view-button" data-tooltip="Settings" asp-area="" asp-controller="Dashboard"
+                           asp-action="Settings">
+                        <img src="~/images/gear-solid-full.svg" alt="Settings"/>
+                    </a>
+                    <a class="view-button" data-tooltip="Logout" asp-area="" asp-controller="Login" asp-action="Logout">
+                        <img src="~/images/sign-out-solid.svg" alt="Logout" />
+                    </a>
+                </div>
+            </header>
+        }
+        else
+        {
+            <header>
+                <div class="nav-bar">
+                    <a class="view-button" data-tooltip="Login" asp-area="" asp-controller="Login"
+                           asp-action="Login">
+                        <img src="~/images/sign-in-solid.svg" alt="Login"/>
+                    </a>
+                    <a class="view-button" data-tooltip="Register" asp-area="" asp-controller="Login" asp-action="Register">
+                        <img src="~/images/user-plus-solid-full.svg" alt="Register"/>
+                    </a>
+                </div>
+            </header>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody() <!--// main body of the web pages-->
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

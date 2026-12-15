@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Register";
+}
+<div class="form-container" style="margin: 0% 30%;">
+    <form asp-action="Register" method="post">
+        <h2 align="center">Register</h2>
+        <div>
+            <div class="category-input-container">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="category-input-container">
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="category-input-container">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <div class="category-input-container">
+                <input type="password" name="confpassword" placeholder="Confirm Password" required>
+            </div>
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <button class="nav-button" type="submit">Register</button>  
+        </div>
+    </form> 
+</div>

@@ -1,0 +1,147 @@
+@using Project.Models
+@model PaginatedList<CategoriesViewModel>
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="settings-container">
+    <div class="form-container half-width">
+        <h2 align="center">Theme Settings</h2>
+        <div class="general-select">
+            <select id="themeSelect">
+                <option value="system">System Default</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+        </div>
+    </div>
+
+
+    <div class="form-container half-width">
+        <h2 align="center">Account Settings</h2>
+        <div class="general-select">
+            <select>
+                <option value="username">Username</option>
+                <option value="password">Password</option>
+                <option value="email">Email</option>
+            </select>
+        </div>
+        <div class="general-select">
+            <form method="post" asp-action="EditAccount" class="general-form">
+                <div class="category-input-container"><input type="text" placeholder="old value"></input></div>
+                <div class="category-input-container"><input type="text" placeholder="new value"></input></div>
+                <div class="category-input-container"><input type="text" placeholder="confirm new value"></input>
+                </div>
+                <button type="submit" class="nav-button">submit changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="settings-container">
+
+    <div class="form-container half-width">
+        <form asp-action="AddCategory" method="post">
+        <h2 align="center">Add Category</h2>
+        <div>
+            <div class="category-input-container">
+                <input type="text" name="Name" placeholder="Category Name">
+            </div>
+            <div class="category-input-container">
+                <input type="text" name="Info" placeholder="Category Information">
+            </div>
+            <button class="nav-button" type="submit">Add Category</button>
+        </div>
+        </form>
+
+
+        
+    </div>
+    <div class="form-container half-width">
+        <h2 align="center">Categories</h2>
+        <table class="expense-table">
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Category Information</th>
+                    <th>Delete Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CategoryName</td>
+                        <td>@item.CategoryInfo</td>
+                        <td>
+                            <form method="post" asp-action="DeleteCatagory">
+                                <button class="delete-button">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                    
+            </tbody>
+        </table>
+        <!== pagination eventually ==>
+        <div class="budget-navigation">
+            @if (Model.HasPreviousPage)
+            {
+                <a href="@Url.Action("Settings", new { page = Model.PageIndex - 1 })" class="nav-button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            }
+            else
+            {
+                <button class="nav-button" disabled>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            }
+            
+            <div class="current-budget">
+                <p>@Model.PageIndex / @Model.TotalPages</p>
+            </div>
+            
+            @if (Model.HasNextPage)
+            {
+                <a href="@Url.Action("Settings", new { page = Model.PageIndex + 1 })" class="nav-button">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            }
+            else
+            {
+                <button class="nav-button" disabled>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            }
+        </div>
+    </div>
+</div>
+</div>
+
+
+<script>
+    const themeSelect = document.getElementById('themeSelect'); // theme selector 
+    const currentTheme = localStorage.getItem('theme') || 'system'; // current theme defaults to the system theme
+    themeSelect.value = currentTheme; // sets the theme
+    function applyTheme(theme) {
+        if (theme === 'light') { // checks if the user selects the light dark or system default options
+            document.documentElement.setAttribute('data-theme', 'light');
+        } else if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+        }
+    }
+    themeSelect.addEventListener('change', (e) => {
+        const selectedTheme = e.target.value;
+        localStorage.setItem('theme', selectedTheme);
+        applyTheme(selectedTheme);
+        showMessage('themeMessage', 'Theme updated successfully.', true);
+    });
+</script>

@@ -1,0 +1,57 @@
+`.make a change max budget page
+
+2.redo style sheet 
+
+3.remove font awesome icons and replace with images of said icons
+
+4.try asp.net tutorial
+if want use it
+else use php
+
+5.connect to database
+
+6.add to database to allow for dynamic charts - colours and shit
+
+
+
+
+
+USED CSS
+container
+nav-bar
+view-button (active)
+chart-container
+chart-box
+legend-box
+catagory-input-container
+nav-button 
+settings-container
+form-container half-width
+theme-selector
+themeSelect
+themeMessage
+expense-form
+catagories-manager
+newCatagory
+catagoryInfo
+form-message
+catagoriesMessage
+expense-table
+edit-button
+delete-button
+month-navigation
+table-controls
+form-container
+form-group
+current-month
+prevMonth
+nextMonth
+color-box
+legend-text
+amount
+cashflow-container
+cashflow-item income
+cashflow-item expense
+cashflow-item balance
+cashflow-label
+cashflow-value
